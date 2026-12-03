@@ -35,7 +35,7 @@ I shipped Pulumi modules with the controls already inside them. Encryption at re
 
 The CI side mirrored this. We gated [Trivy](https://github.com/aquasecurity/trivy) and [Checkov](https://github.com/bridgecrewio/checkov) directly in the pipeline and surfaced their findings in pull request comments, not in a quarterly report. Findings showed up where the developer was already looking, before deploy, while the change was small and the context was fresh. By the time a workload reached production, the failure modes that used to dominate audit findings had been priced out at the PR level.
 
-The principle here is unsexy: the secure default has to be the *path of least resistance*. If the developer has to type more, remember more, or wait more for the secure path, the side door wins. The same logic applies one layer up the stack: TLS misconfigurations stop being a security problem the moment the cert lifecycle is automated by default, which is the lens I take in [TLS Has Three Jobs]({filename}tls-three-jobs.md).
+The principle here is unsexy: the secure default has to be the *path of least resistance*. If the developer has to type more, remember more, or wait more for the secure path, the side door wins. The same logic applies one layer up the stack: TLS misconfigurations stop being a security problem the moment the cert lifecycle is automated by default, which is the lens I take in my post on the three jobs of TLS. It holds for AI agents too: after my guards blocked harmless work, my agents got or tried to get the same effect another way about four times in five, which I measured in [When Security Guardrails Become Obstacles]({filename}when-security-guardrails-become-obstacles.md).
 
 ## 2. The modules lived inside the security org
 
