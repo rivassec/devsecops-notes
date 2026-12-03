@@ -98,6 +98,6 @@ Treat LLM scanner output as evidence, the same way you would treat any other ana
 
 ## A new trust boundary
 
-Every time defenders add a new interpreter to a security workflow, they create a new trust boundary. Large language models are now part of that path. Provenance signals are next: once enterprises automate decisions on a watermark detector, that detector becomes the same kind of boundary, which I examine in [When the Output Carries the Signal]({filename}claude-synthid-text-watermark-attack-surface.md).
+Every time defenders add a new interpreter to a security workflow, they create a new trust boundary. Large language models are now part of that path. Once those models act instead of only analyzing, the boundary moves to what they are allowed to do; I measured what my own agents did when a control said no in [When Security Guardrails Become Obstacles]({filename}when-security-guardrails-become-obstacles.md). Provenance signals are next: once enterprises automate decisions on a watermark detector, that detector becomes the same kind of boundary, which I examine in [When the Output Carries the Signal]({filename}claude-synthid-text-watermark-attack-surface.md).
 
 The reason this matters to me: I write security tooling for a living, and the tools I trust most are the ones that fail loud and route around themselves when they get confused. That is the property prompt injection takes away from your scanner. Get it back.
