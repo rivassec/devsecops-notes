@@ -50,6 +50,7 @@ fires against your own tooling, or the 208th day of uptime.
 
 ## AI Security and Threat Intelligence
 
+- [Qualifying a Local Model Is a Production Gate, Not a Benchmark](local-model-qualification-production-gate.html)
 - [When Security Guardrails Become Obstacles: 40 Days of Denied Tool Calls](when-security-guardrails-become-obstacles.html)
 - [The Laptop Is the Point of No Return: DPRK IT Worker Fraud](detecting-dprk-it-worker-hiring-fraud.html)
 - [When the Output Carries the Signal: Claude, SynthID-Text, and the New Detection Attack Surface](claude-synthid-text-watermark-attack-surface.html)
