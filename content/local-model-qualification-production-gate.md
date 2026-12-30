@@ -1,4 +1,4 @@
-Title: Qualifying a Local Model Is a Production Gate, Not a Benchmark
+Title: The Local Model That Skipped My Production Gate
 Date: 2026-12-30
 Modified: 2026-12-30
 Author: Oliver Rivas
@@ -9,9 +9,9 @@ Summary: The August test kept the 30B. Three days later speed put a 9B first tha
 
 [TOC]
 
-I run local models on a single 16 GB GPU. The card is shared, the context is long, and the models answer tool-using agents, not just chat prompts. A model card saying "function calling: yes" tells me almost nothing about whether it will do the job in production.
+I run local models on a single 16 GB GPU. The card is shared, the context is long, and the models answer tool-using agents as well as chat prompts. A model card saying "function calling: yes" tells me almost nothing about whether it will do the job in production.
 
-I treat model selection like a production dependency change. A candidate has to pass gates, not win a leaderboard. A gate only means something if every promotion goes through it. Mine did not: the August test kept the 30B, and three days later production speed put a 9B first that had never been through that test.
+I treat model selection like a production dependency change. A candidate has to pass gates, whatever its leaderboard rank. A gate only means something if every promotion goes through it. Mine did not: the August test kept the 30B, and three days later production speed put a 9B first that had never been through that test.
 
 Two models carry the story: a sparse 30B (qwen3:30b-a3b) and a dense 9B (qwen3.5:9b).
 
@@ -99,7 +99,7 @@ I also tested local models on SIEM triage, by incident, with alerts grouped over
 
 The August 27 screening was provisional and seeded, with labels from rule mappings, not hand-reviewed. It was small: 19 incidents, 6 of them real signals, at an 8K context. No local model was triage-usable. The best, gemma3:12b, had macro F1 0.205 and real-signal recall 0.17, which is 1 of 6. The qwen3.5:9b tied for last among the models at 0.130, recall 0.00, 37% malformed, about 65 seconds per call with thinking on.
 
-The dominant failure was reasoning, not formatting: models saw "honeypot" and inferred deliberate, therefore benign. A benchmark rewarding plausible answers misses that. No local model went onto triage on the strength of this screening.
+The dominant failure was in the reasoning: models saw "honeypot" and inferred deliberate, therefore benign. A benchmark rewarding plausible answers misses that. No local model went onto triage on the strength of this screening.
 
 Design rules the eval was built on:
 
@@ -114,7 +114,7 @@ In December I built a larger test set to compare local models. A cloud model wro
 
 First, a rate-limit fallback silently swapped the cloud model for a local model under test while items were being written. Nothing was contaminated, because the fallback calls happened to time out; I only confirmed that from the log afterwards. The stronger control is to write and grade on a route with fallback disabled. What I added afterwards was detection: a log check after every call that discards the reply on a match, or when the check cannot be made.
 
-Second, exact-match scoring punished style, not errors. The audit before freezing found 27 of 185 written items flawed, the largest class being agent tasks checked against an exact phrase the prompt never gives. The rule since then: audit items before using model results to judge how hard they are.
+Second, exact-match scoring punished style: correct answers failed on their wording. The audit before freezing found 27 of 185 written items flawed, the largest class being agent tasks checked against an exact phrase the prompt never gives. The rule since then: audit items before using model results to judge how hard they are.
 
 Third, a green test suite proved only the assumption written down. The log check above relied on an external tool's exit code, and that tool returned success with empty output when nothing matched. In real use the check discarded three genuine replies before I caught it; they were recovered. Before an unattended run, probe real exit codes, real output, and a short real chain.
 
